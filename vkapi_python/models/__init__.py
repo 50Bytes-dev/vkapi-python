@@ -34,6 +34,10 @@ from .album_ref_response import AlbumRefResponse
 from .album_reorder_body import AlbumReorderBody
 from .album_response import AlbumResponse
 from .auth_expired_event import AuthExpiredEvent
+from .channel_info_response import ChannelInfoResponse
+from .channel_item import ChannelItem
+from .channel_list_response import ChannelListResponse
+from .channel_list_response_next import ChannelListResponseNext
 from .chat_info_response import ChatInfoResponse
 from .chat_list_item import ChatListItem
 from .chat_list_response import ChatListResponse
@@ -128,6 +132,10 @@ __all__ = (
     "AlbumReorderBody",
     "AlbumResponse",
     "AuthExpiredEvent",
+    "ChannelInfoResponse",
+    "ChannelItem",
+    "ChannelListResponse",
+    "ChannelListResponseNext",
     "ChatInfoResponse",
     "ChatListItem",
     "ChatListResponse",

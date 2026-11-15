@@ -102,7 +102,8 @@ def sync_detailed(
 ) -> Response[ErrorResponse | SendTextResponse]:
     """Send a message
 
-     Sends a message from the account's VK page to a person or a group chat:
+     Sends a message from the account's VK page to a person, a group chat
+    or a channel (2.6.0; `channels.sendMessage`, see `GET /channel/list`):
     a text, up to 10 attachments (`POST /media/photo`, `POST /wall/photos`),
     or both. Every error carries a delivery outcome `code`: only
     `send_failed` (500) means the message may have arrived; every other
@@ -142,7 +143,8 @@ def sync(
 ) -> ErrorResponse | SendTextResponse | None:
     """Send a message
 
-     Sends a message from the account's VK page to a person or a group chat:
+     Sends a message from the account's VK page to a person, a group chat
+    or a channel (2.6.0; `channels.sendMessage`, see `GET /channel/list`):
     a text, up to 10 attachments (`POST /media/photo`, `POST /wall/photos`),
     or both. Every error carries a delivery outcome `code`: only
     `send_failed` (500) means the message may have arrived; every other
@@ -177,7 +179,8 @@ async def asyncio_detailed(
 ) -> Response[ErrorResponse | SendTextResponse]:
     """Send a message
 
-     Sends a message from the account's VK page to a person or a group chat:
+     Sends a message from the account's VK page to a person, a group chat
+    or a channel (2.6.0; `channels.sendMessage`, see `GET /channel/list`):
     a text, up to 10 attachments (`POST /media/photo`, `POST /wall/photos`),
     or both. Every error carries a delivery outcome `code`: only
     `send_failed` (500) means the message may have arrived; every other
@@ -215,7 +218,8 @@ async def asyncio(
 ) -> ErrorResponse | SendTextResponse | None:
     """Send a message
 
-     Sends a message from the account's VK page to a person or a group chat:
+     Sends a message from the account's VK page to a person, a group chat
+    or a channel (2.6.0; `channels.sendMessage`, see `GET /channel/list`):
     a text, up to 10 attachments (`POST /media/photo`, `POST /wall/photos`),
     or both. Every error carries a delivery outcome `code`: only
     `send_failed` (500) means the message may have arrived; every other

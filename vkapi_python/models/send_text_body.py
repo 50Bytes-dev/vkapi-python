@@ -18,7 +18,9 @@ class SendTextBody:
         chat_id (int): The recipient. A VK user id, `1 <= chatId < 1900000000` or
             `200000000000 <= chatId < 1000000000000`; or a group chat's peer id,
             `2000000001 <= chatId <= 2100000000` (2e9 + the chat's number as this
-            page sees it). Anything else answers `invalid_target`. Example: 987654321.
+            page sees it); or a channel's id, `-1999999999 <= chatId <= -1`
+            (2.6.0; negative, as in vk.ru/im/channels/-243315091, `GET
+            /channel/list`). Anything else answers `invalid_target`. Example: 987654321.
         text (str | Unset): The message; may be empty when there are attachments. Example: Заказ 123 готов к выдаче.
         attachments (list[str] | Unset): Up to 10 VK attachments, as `POST /media/photo` and `POST
             /wall/photos` give them (`photo<owner_id>_<id>[_<access_key>]`). They

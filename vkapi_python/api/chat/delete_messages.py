@@ -85,7 +85,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: DeleteBody,
 ) -> Response[DeleteResponse | ErrorResponse]:
-    """Delete the page's messages for everyone
+    r"""Delete the page's messages for everyone
 
      Deletes up to 100 of the page's messages in one dialog for everyone,
     with a status per message. The gateway reads them first
@@ -95,6 +95,13 @@ def sync_detailed(
     message may be, VK decides (2.0.1): it deleted for everyone messages
     26 hours old. A paused page
     answers `send_rejected` with the pause, as a send does. Within 8 s.
+
+    In a channel (2.6.0), the message ids are their numbers there, as a
+    send gives them: `channels.deleteMessage`, one message a call, no read
+    first, the time 350 ms longer a message. VK answers deleted also for a
+    message deleted before; `not_found` with `upstreamCode` \"104\" for no
+    such message; `forbidden` with \"15\" where the page may not delete
+    (no pause).
 
     Args:
         body (DeleteBody):
@@ -123,7 +130,7 @@ def sync(
     client: AuthenticatedClient,
     body: DeleteBody,
 ) -> DeleteResponse | ErrorResponse | None:
-    """Delete the page's messages for everyone
+    r"""Delete the page's messages for everyone
 
      Deletes up to 100 of the page's messages in one dialog for everyone,
     with a status per message. The gateway reads them first
@@ -133,6 +140,13 @@ def sync(
     message may be, VK decides (2.0.1): it deleted for everyone messages
     26 hours old. A paused page
     answers `send_rejected` with the pause, as a send does. Within 8 s.
+
+    In a channel (2.6.0), the message ids are their numbers there, as a
+    send gives them: `channels.deleteMessage`, one message a call, no read
+    first, the time 350 ms longer a message. VK answers deleted also for a
+    message deleted before; `not_found` with `upstreamCode` \"104\" for no
+    such message; `forbidden` with \"15\" where the page may not delete
+    (no pause).
 
     Args:
         body (DeleteBody):
@@ -156,7 +170,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: DeleteBody,
 ) -> Response[DeleteResponse | ErrorResponse]:
-    """Delete the page's messages for everyone
+    r"""Delete the page's messages for everyone
 
      Deletes up to 100 of the page's messages in one dialog for everyone,
     with a status per message. The gateway reads them first
@@ -166,6 +180,13 @@ async def asyncio_detailed(
     message may be, VK decides (2.0.1): it deleted for everyone messages
     26 hours old. A paused page
     answers `send_rejected` with the pause, as a send does. Within 8 s.
+
+    In a channel (2.6.0), the message ids are their numbers there, as a
+    send gives them: `channels.deleteMessage`, one message a call, no read
+    first, the time 350 ms longer a message. VK answers deleted also for a
+    message deleted before; `not_found` with `upstreamCode` \"104\" for no
+    such message; `forbidden` with \"15\" where the page may not delete
+    (no pause).
 
     Args:
         body (DeleteBody):
@@ -192,7 +213,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: DeleteBody,
 ) -> DeleteResponse | ErrorResponse | None:
-    """Delete the page's messages for everyone
+    r"""Delete the page's messages for everyone
 
      Deletes up to 100 of the page's messages in one dialog for everyone,
     with a status per message. The gateway reads them first
@@ -202,6 +223,13 @@ async def asyncio(
     message may be, VK decides (2.0.1): it deleted for everyone messages
     26 hours old. A paused page
     answers `send_rejected` with the pause, as a send does. Within 8 s.
+
+    In a channel (2.6.0), the message ids are their numbers there, as a
+    send gives them: `channels.deleteMessage`, one message a call, no read
+    first, the time 350 ms longer a message. VK answers deleted also for a
+    message deleted before; `not_found` with `upstreamCode` \"104\" for no
+    such message; `forbidden` with \"15\" where the page may not delete
+    (no pause).
 
     Args:
         body (DeleteBody):

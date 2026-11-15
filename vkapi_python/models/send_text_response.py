@@ -17,7 +17,7 @@ class SendTextResponse:
     Attributes:
         success (bool):  Example: True.
         message_id (str): VK's message id, as a string (2.0.0); `POST /chat/delete` takes it. "0" when VK answered
-            without one Example: 4711.
+            without one. In a channel (2.6.0), the message's number there (`cmid`) Example: 4711.
         chat_id (int): The request's `chatId` Example: 987654321.
         cmid (str | Unset): The message's id in its dialog (VK's conversation_message_id), when VK gave one Example: 77.
     """
