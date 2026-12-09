@@ -31,13 +31,15 @@ class ErrorResponse:
                 `response_too_large`. Photo:
                 `invalid_image`, `fetch_failed`, `upload_failed`. Albums (2.2.0):
                 `album_refused`, `album_full`. Comments (2.3.0): `comment_refused`.
-                Communities (2.4.0): `group_refused`. Example: send_failed.
+                Communities (2.4.0): `group_refused`. Wall (2.7.0): `wall_refused`,
+                `post_rejected`, `wall_limited`. Example: send_failed.
             upstream_code (str | Unset): The VK error number behind the answer as a string (`"984"`), or `"busy"`. Absent
                 when VK did not answer with an error, and on a pause that was already there. Example: 984.
             retry_after_ms (int | Unset): With `send_rejected` "busy" and `page_busy`: in how many milliseconds
                 the call may come again (the send in flight, the page's queue of VK
                 calls). With `login_limited` and `login_rate_limited` (2.1.0): when a
-                login may start, or a code go, again. Example: 2400.
+                login may start, or a code go, again. Not with `wall_limited`
+                (2.7.0): VK does not say when. Example: 2400.
             paused (bool | Unset): Present (true) only when the page is paused; stop choosing every connection of this page.
             pause_reason (str | Unset): Why sending from the page is paused: `captcha` (VK error 14 the gateway
                 did not solve), `spam` (7, 9, 17, 29, 983, 984) or `access_denied` (15). Example: spam.
@@ -94,6 +96,20 @@ class ErrorResponse:
             pending (bool | Unset): `POST /album/photo` (2.5.0): present (true) when the first call with
                 the same `ref` was still running when this repeat's request ended;
                 repeat later for its answer
+            guid (str | Unset): `POST /wall/post` (2.7.0), on every failure after the checks (a 409
+                before VK and a 503 without a login included; not on 400, 401 or
+                413): the caller's `guid`, or the one the gateway made. Repeat the
+                call with it: VK answers the first post if it made one, instead of a
+                second Example: sku-1042-post.
+            posted (str | Unset): `POST /wall/post` (2.7.0), on every failure after the checks (a 409
+                before VK and a 503 without a login included; not on 400, 401 or
+                413): "no", VK surely made nothing (it refused, a stop signal, the page
+                paused, nothing went out); "maybe", an attempt may have reached VK
+                (no answer after it went out, VK's 1, 10, 13 or 995). Once one may
+                have, every failure is "maybe", also a refusal of the second attempt
+                or a stop signal on it: repeat with the same `guid` Example: no.
+            daily_limit (int | Unset): With `wall_limited` (2.7.0), only when VK's text names it: N of VK's
+                214 "you can only add N posts a day" (1 of "1 post a day") Example: 50.
     """
 
     success: bool
@@ -114,6 +130,9 @@ class ErrorResponse:
     checked: bool | Unset = UNSET
     repeated: bool | Unset = UNSET
     pending: bool | Unset = UNSET
+    guid: str | Unset = UNSET
+    posted: str | Unset = UNSET
+    daily_limit: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -159,6 +178,12 @@ class ErrorResponse:
 
         pending = self.pending
 
+        guid = self.guid
+
+        posted = self.posted
+
+        daily_limit = self.daily_limit
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -199,6 +224,12 @@ class ErrorResponse:
             field_dict["repeated"] = repeated
         if pending is not UNSET:
             field_dict["pending"] = pending
+        if guid is not UNSET:
+            field_dict["guid"] = guid
+        if posted is not UNSET:
+            field_dict["posted"] = posted
+        if daily_limit is not UNSET:
+            field_dict["dailyLimit"] = daily_limit
 
         return field_dict
 
@@ -241,6 +272,12 @@ class ErrorResponse:
 
         pending = d.pop("pending", UNSET)
 
+        guid = d.pop("guid", UNSET)
+
+        posted = d.pop("posted", UNSET)
+
+        daily_limit = d.pop("dailyLimit", UNSET)
+
         error_response = cls(
             success=success,
             error=error,
@@ -260,6 +297,9 @@ class ErrorResponse:
             checked=checked,
             repeated=repeated,
             pending=pending,
+            guid=guid,
+            posted=posted,
+            daily_limit=daily_limit,
         )
 
         error_response.additional_properties = d

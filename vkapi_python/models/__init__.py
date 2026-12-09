@@ -92,10 +92,25 @@ from .send_text_body import SendTextBody
 from .send_text_response import SendTextResponse
 from .status_response import StatusResponse
 from .sync_event import SyncEvent
+from .wall_delete_body import WallDeleteBody
+from .wall_delete_response import WallDeleteResponse
+from .wall_delete_result import WallDeleteResult
 from .wall_photo import WallPhoto
+from .wall_photo_crop import WallPhotoCrop
+from .wall_photo_upload_body import WallPhotoUploadBody
+from .wall_photo_upload_form import WallPhotoUploadForm
+from .wall_photo_upload_response import WallPhotoUploadResponse
 from .wall_photos_body import WallPhotosBody
 from .wall_photos_response import WallPhotosResponse
 from .wall_post import WallPost
+from .wall_post_body import WallPostBody
+from .wall_post_body_primary_attachments_mode import WallPostBodyPrimaryAttachmentsMode
+from .wall_post_item import WallPostItem
+from .wall_post_item_vk import WallPostItemVk
+from .wall_post_response import WallPostResponse
+from .wall_posts_response import WallPostsResponse
+from .wall_posts_response_groups_item import WallPostsResponseGroupsItem
+from .wall_posts_response_profiles_item import WallPostsResponseProfilesItem
 
 __all__ = (
     "AddUserBody",
@@ -190,8 +205,23 @@ __all__ = (
     "SendTextResponse",
     "StatusResponse",
     "SyncEvent",
+    "WallDeleteBody",
+    "WallDeleteResponse",
+    "WallDeleteResult",
     "WallPhoto",
+    "WallPhotoCrop",
     "WallPhotosBody",
     "WallPhotosResponse",
+    "WallPhotoUploadBody",
+    "WallPhotoUploadForm",
+    "WallPhotoUploadResponse",
     "WallPost",
+    "WallPostBody",
+    "WallPostBodyPrimaryAttachmentsMode",
+    "WallPostItem",
+    "WallPostItemVk",
+    "WallPostResponse",
+    "WallPostsResponse",
+    "WallPostsResponseGroupsItem",
+    "WallPostsResponseProfilesItem",
 )

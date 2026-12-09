@@ -17,15 +17,17 @@ T = TypeVar("T", bound="PagePhotos")
 class PagePhotos:
     """The photo work of the VK page, as this gateway did it for all the
     page's accounts (since 2.5.0): in `GET /session/status` with a stored
-    token, and in the 200 answers of `POST /media/photo` and
-    `POST /album/photo` with that call counted. Only calls VK did count.
+    token, and in the 200 answers of `POST /media/photo`,
+    `POST /album/photo` and `POST /wall/photo` (2.7.0) with that call
+    counted. Only calls VK did count.
     Another gateway on the same page is not seen. VK's real limits are
     unknown: the gateway refuses nothing by these numbers, the caller
     paces. Left out when the gateway's database fails to give them.
 
     - `uploads`: new photos VK saved, `photos.save` (`POST /album/photo`)
       and `photos.saveMessagesPhoto` (`POST /media/photo`), one pool of
-      VK's flood control;
+      VK's flood control, and `photos.saveWallPhoto` (`POST /wall/photo`,
+      2.7.0; whether VK counts it in that pool is not known);
     - `copies`: `photos.copy`, a VK photo copied into the page's own
       album;
     - `captions`: `photos.edit`, the caption of a copy and
