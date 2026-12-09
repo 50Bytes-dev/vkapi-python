@@ -57,6 +57,9 @@ from .edit_user_body import EditUserBody
 from .edit_user_response import EditUserResponse
 from .error_response import ErrorResponse
 from .event_type import EventType
+from .format_data import FormatData
+from .format_item import FormatItem
+from .format_item_type import FormatItemType
 from .group_addresses_response import GroupAddressesResponse
 from .group_addresses_response_addresses_item import GroupAddressesResponseAddressesItem
 from .group_info_response import GroupInfoResponse
@@ -170,6 +173,9 @@ __all__ = (
     "EditUserResponse",
     "ErrorResponse",
     "EventType",
+    "FormatData",
+    "FormatItem",
+    "FormatItemType",
     "GroupAddressesResponse",
     "GroupAddressesResponseAddressesItem",
     "GroupInfoResponse",

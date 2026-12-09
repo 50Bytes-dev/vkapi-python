@@ -1,12 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.format_data import FormatData
+
 
 T = TypeVar("T", bound="SendTextBody")
 
@@ -26,6 +30,16 @@ class SendTextBody:
             /wall/photos` give them (`photo<owner_id>_<id>[_<access_key>]`). They
             go with any dialog of the page.
         dont_parse_links (bool | Unset): No link preview (VK's `dont_parse_links`)
+        format_data (FormatData | Unset): The formatting of `text` (2.8.0), VK's `format_data`: bold, italic,
+            underlined spans and links on words, as VK's apps show them. It goes to
+            a dialog, a group chat and a channel alike. Offsets and lengths count
+            UTF-16 code units of `text` (as JavaScript's `length`; an emoji is
+            mostly 2), not characters or bytes. A `formatData` VK must not get
+            answers `400` `INVALID_INPUT` without a VK call: another `version`
+            than 1, no items or more than 50, another type, a span outside `text`,
+            `url` on a type other than `url`, or a `url` item without an `http` or
+            `https` address of at most 2048 characters. Spans may overlap or nest. Example: {'version': 1, 'items':
+            [{'type': 'url', 'offset': 11, 'length': 17, 'url': 'https://shop.example/product/1'}]}.
         ref (str | Unset): Optional caller's id of the message, at most 128 bytes. A send answered
             `send_failed` with a `ref` is confirmed later by a `MessageOutcome`
             event carrying it, when the account is subscribed to it. Example: order-123-ready.
@@ -39,6 +53,7 @@ class SendTextBody:
     text: str | Unset = UNSET
     attachments: list[str] | Unset = UNSET
     dont_parse_links: bool | Unset = UNSET
+    format_data: FormatData | Unset = UNSET
     ref: str | Unset = UNSET
     notify: bool | Unset = UNSET
     reply_to: int | Unset = UNSET
@@ -55,6 +70,10 @@ class SendTextBody:
             attachments = self.attachments
 
         dont_parse_links = self.dont_parse_links
+
+        format_data: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.format_data, Unset):
+            format_data = self.format_data.to_dict()
 
         ref = self.ref
 
@@ -77,6 +96,8 @@ class SendTextBody:
             field_dict["attachments"] = attachments
         if dont_parse_links is not UNSET:
             field_dict["dontParseLinks"] = dont_parse_links
+        if format_data is not UNSET:
+            field_dict["formatData"] = format_data
         if ref is not UNSET:
             field_dict["ref"] = ref
         if notify is not UNSET:
@@ -90,6 +111,8 @@ class SendTextBody:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.format_data import FormatData
+
         d = dict(src_dict)
         chat_id = d.pop("chatId")
 
@@ -98,6 +121,13 @@ class SendTextBody:
         attachments = cast(list[str], d.pop("attachments", UNSET))
 
         dont_parse_links = d.pop("dontParseLinks", UNSET)
+
+        _format_data = d.pop("formatData", UNSET)
+        format_data: FormatData | Unset
+        if isinstance(_format_data, Unset):
+            format_data = UNSET
+        else:
+            format_data = FormatData.from_dict(_format_data)
 
         ref = d.pop("ref", UNSET)
 
@@ -112,6 +142,7 @@ class SendTextBody:
             text=text,
             attachments=attachments,
             dont_parse_links=dont_parse_links,
+            format_data=format_data,
             ref=ref,
             notify=notify,
             reply_to=reply_to,
