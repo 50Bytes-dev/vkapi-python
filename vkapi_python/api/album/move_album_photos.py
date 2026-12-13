@@ -100,14 +100,17 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: AlbumPhotoMoveBody,
 ) -> Response[AlbumPhotoMoveResponse | ErrorResponse]:
-    """Move up to 100 photos into another album of their owner
+    r"""Move up to 100 photos into another album of their owner
 
      Moves up to 100 photos into the album (`photos.move`): photos of the
     album's owner, the page or a community it manages; VK moves no photo to
     another owner. All or none: with one photo deleted, not there or another
     owner's, VK answers 100 and moves nothing (checked live), and the answer is
-    `422` `attachment_rejected` with every photo. Each VK call has 12 s, a captcha's solving of up to 10
-    s included, within 25 s, as on `POST /album/photo`. (2.3.0)
+    `422` `attachment_rejected` with every photo. VK gives the same 100 for an
+    album that holds 10 000 photos: after it the gateway reads the album once
+    (`photos.getAlbums`), and a full one answers `422` `album_full` with
+    `upstreamCode` \"100\" (2.8.1). Each VK call has 12 s, a captcha's solving of up to 10 s included,
+    within 25 s, as on `POST /album/photo`. (2.3.0)
 
     Args:
         body (AlbumPhotoMoveBody):
@@ -136,14 +139,17 @@ def sync(
     client: AuthenticatedClient,
     body: AlbumPhotoMoveBody,
 ) -> AlbumPhotoMoveResponse | ErrorResponse | None:
-    """Move up to 100 photos into another album of their owner
+    r"""Move up to 100 photos into another album of their owner
 
      Moves up to 100 photos into the album (`photos.move`): photos of the
     album's owner, the page or a community it manages; VK moves no photo to
     another owner. All or none: with one photo deleted, not there or another
     owner's, VK answers 100 and moves nothing (checked live), and the answer is
-    `422` `attachment_rejected` with every photo. Each VK call has 12 s, a captcha's solving of up to 10
-    s included, within 25 s, as on `POST /album/photo`. (2.3.0)
+    `422` `attachment_rejected` with every photo. VK gives the same 100 for an
+    album that holds 10 000 photos: after it the gateway reads the album once
+    (`photos.getAlbums`), and a full one answers `422` `album_full` with
+    `upstreamCode` \"100\" (2.8.1). Each VK call has 12 s, a captcha's solving of up to 10 s included,
+    within 25 s, as on `POST /album/photo`. (2.3.0)
 
     Args:
         body (AlbumPhotoMoveBody):
@@ -167,14 +173,17 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: AlbumPhotoMoveBody,
 ) -> Response[AlbumPhotoMoveResponse | ErrorResponse]:
-    """Move up to 100 photos into another album of their owner
+    r"""Move up to 100 photos into another album of their owner
 
      Moves up to 100 photos into the album (`photos.move`): photos of the
     album's owner, the page or a community it manages; VK moves no photo to
     another owner. All or none: with one photo deleted, not there or another
     owner's, VK answers 100 and moves nothing (checked live), and the answer is
-    `422` `attachment_rejected` with every photo. Each VK call has 12 s, a captcha's solving of up to 10
-    s included, within 25 s, as on `POST /album/photo`. (2.3.0)
+    `422` `attachment_rejected` with every photo. VK gives the same 100 for an
+    album that holds 10 000 photos: after it the gateway reads the album once
+    (`photos.getAlbums`), and a full one answers `422` `album_full` with
+    `upstreamCode` \"100\" (2.8.1). Each VK call has 12 s, a captcha's solving of up to 10 s included,
+    within 25 s, as on `POST /album/photo`. (2.3.0)
 
     Args:
         body (AlbumPhotoMoveBody):
@@ -201,14 +210,17 @@ async def asyncio(
     client: AuthenticatedClient,
     body: AlbumPhotoMoveBody,
 ) -> AlbumPhotoMoveResponse | ErrorResponse | None:
-    """Move up to 100 photos into another album of their owner
+    r"""Move up to 100 photos into another album of their owner
 
      Moves up to 100 photos into the album (`photos.move`): photos of the
     album's owner, the page or a community it manages; VK moves no photo to
     another owner. All or none: with one photo deleted, not there or another
     owner's, VK answers 100 and moves nothing (checked live), and the answer is
-    `422` `attachment_rejected` with every photo. Each VK call has 12 s, a captcha's solving of up to 10
-    s included, within 25 s, as on `POST /album/photo`. (2.3.0)
+    `422` `attachment_rejected` with every photo. VK gives the same 100 for an
+    album that holds 10 000 photos: after it the gateway reads the album once
+    (`photos.getAlbums`), and a full one answers `422` `album_full` with
+    `upstreamCode` \"100\" (2.8.1). Each VK call has 12 s, a captcha's solving of up to 10 s included,
+    within 25 s, as on `POST /album/photo`. (2.3.0)
 
     Args:
         body (AlbumPhotoMoveBody):

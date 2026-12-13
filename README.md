@@ -4,7 +4,7 @@ personal VK page and works from it: it sends messages with a text and up to 10 p
 lists the page's conversations and the members of its chats, uploads a photo once for every chat, takes the photos
 of wall posts by id, deletes the page's messages for everyone, and keeps the photo albums of the page and of the
 communities it manages (2.2.0, VK's own). vkapi and maxapi share one contract; this package follows vkapi's version
-(2.2.0).
+(2.8.1).
 
 The package is generated from the gateway's OpenAPI schema (`static/api/spec.yml` in vkapi; the gateway serves it at
 `/api/spec.yml`, with the Swagger UI at `/api/`). The full contract, with every code and when it comes, is
