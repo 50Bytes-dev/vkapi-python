@@ -123,8 +123,14 @@ def sync_detailed(
     a send asks VK for them again. **A deleted photo leaves the messages sent with it**
     (checked live), and comes back into them on a restore. `POST /album/photo/restore` brings one back;
     for how long,
-    VK does not say. Each VK call has 12 s, a captcha's solving of up to 10 s included, within 25 s, as
-    on `POST /album/photo`. (2.3.0)
+    VK does not say. The `photos.delete` has 5 s plus 0.9 s a photo asked, at
+    least 12 s (1 to 7 photos 12 s, 50 photos 50 s, 100 photos 95 s), a
+    captcha's solving of up to 10 s included: VK deletes the photos of a call
+    one by one, about one a second on some pages, and does not finish the rest
+    of a call cut (2.8.3). The read after it has 12 s. The whole call takes at
+    most 25 s plus what the delete has over 12 s: 13 s + max(12 s, 5 s +
+    0.9 s × n) for n photos (1 to 7: 25 s, 50: 63 s, 100: 108 s); wait for the
+    answer that long and a few seconds more. (2.3.0)
 
     Args:
         body (AlbumPhotosBody):
@@ -176,8 +182,14 @@ def sync(
     a send asks VK for them again. **A deleted photo leaves the messages sent with it**
     (checked live), and comes back into them on a restore. `POST /album/photo/restore` brings one back;
     for how long,
-    VK does not say. Each VK call has 12 s, a captcha's solving of up to 10 s included, within 25 s, as
-    on `POST /album/photo`. (2.3.0)
+    VK does not say. The `photos.delete` has 5 s plus 0.9 s a photo asked, at
+    least 12 s (1 to 7 photos 12 s, 50 photos 50 s, 100 photos 95 s), a
+    captcha's solving of up to 10 s included: VK deletes the photos of a call
+    one by one, about one a second on some pages, and does not finish the rest
+    of a call cut (2.8.3). The read after it has 12 s. The whole call takes at
+    most 25 s plus what the delete has over 12 s: 13 s + max(12 s, 5 s +
+    0.9 s × n) for n photos (1 to 7: 25 s, 50: 63 s, 100: 108 s); wait for the
+    answer that long and a few seconds more. (2.3.0)
 
     Args:
         body (AlbumPhotosBody):
@@ -224,8 +236,14 @@ async def asyncio_detailed(
     a send asks VK for them again. **A deleted photo leaves the messages sent with it**
     (checked live), and comes back into them on a restore. `POST /album/photo/restore` brings one back;
     for how long,
-    VK does not say. Each VK call has 12 s, a captcha's solving of up to 10 s included, within 25 s, as
-    on `POST /album/photo`. (2.3.0)
+    VK does not say. The `photos.delete` has 5 s plus 0.9 s a photo asked, at
+    least 12 s (1 to 7 photos 12 s, 50 photos 50 s, 100 photos 95 s), a
+    captcha's solving of up to 10 s included: VK deletes the photos of a call
+    one by one, about one a second on some pages, and does not finish the rest
+    of a call cut (2.8.3). The read after it has 12 s. The whole call takes at
+    most 25 s plus what the delete has over 12 s: 13 s + max(12 s, 5 s +
+    0.9 s × n) for n photos (1 to 7: 25 s, 50: 63 s, 100: 108 s); wait for the
+    answer that long and a few seconds more. (2.3.0)
 
     Args:
         body (AlbumPhotosBody):
@@ -275,8 +293,14 @@ async def asyncio(
     a send asks VK for them again. **A deleted photo leaves the messages sent with it**
     (checked live), and comes back into them on a restore. `POST /album/photo/restore` brings one back;
     for how long,
-    VK does not say. Each VK call has 12 s, a captcha's solving of up to 10 s included, within 25 s, as
-    on `POST /album/photo`. (2.3.0)
+    VK does not say. The `photos.delete` has 5 s plus 0.9 s a photo asked, at
+    least 12 s (1 to 7 photos 12 s, 50 photos 50 s, 100 photos 95 s), a
+    captcha's solving of up to 10 s included: VK deletes the photos of a call
+    one by one, about one a second on some pages, and does not finish the rest
+    of a call cut (2.8.3). The read after it has 12 s. The whole call takes at
+    most 25 s plus what the delete has over 12 s: 13 s + max(12 s, 5 s +
+    0.9 s × n) for n photos (1 to 7: 25 s, 50: 63 s, 100: 108 s); wait for the
+    answer that long and a few seconds more. (2.3.0)
 
     Args:
         body (AlbumPhotosBody):
