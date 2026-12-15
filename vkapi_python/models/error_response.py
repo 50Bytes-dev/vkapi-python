@@ -46,7 +46,9 @@ class ErrorResponse:
             captcha_solve_error (str | Unset): Why the gateway did not solve VK's captcha (solving on): on a pause it
                 set for the captcha, on any call (since 2.0.3; before, on a send), or
                 on a refusal with `upstreamCode` "14" and no pause. `timeout`, `bot`,
-                `page_changed`, `failed`, `rejected` (VK asked again after the answer,
+                `page_changed`, `vk_internal` (2.8.4: VK's captcha service answered its
+                internal error, error 10; only on a refusal, never on a pause: it does
+                not count toward `VKAPI_CAPTCHA_PAUSE_AFTER`), `failed`, `rejected` (VK asked again after the answer,
                 or a second captcha came in the same operation) or `not_tried` (no
                 `redirect_uri` or `captcha_sid`, the captcha page not on a VK host, or
                 the OAuth call of the token refresh, whose captcha is not solved). `bot` (VK's antibot answered BOT and
